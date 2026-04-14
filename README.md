@@ -86,3 +86,21 @@ Recommended maintenance dashboard output:
 - Green: Normal
 
 This is more usable than raw probability scores for operations teams.
+
+## Hard Step 6 — Rule vs Model
+
+A simple threshold rule on sensor_00 was compared with the ML model.
+
+The rule may outperform when:
+
+- Failures are directly tied to one sensor
+- Relationships are simple
+- Fast deployment is required
+
+The ML model outperforms when:
+
+- Multiple sensors interact
+- Early warning patterns are subtle
+- Cost of missed failures is high
+
+Recommendation should be based on total business cost, not raw accuracy.
