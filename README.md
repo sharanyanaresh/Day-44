@@ -71,3 +71,18 @@ If almost same:
 Say:
 
 Simpler ARIMA preferred operationally.
+
+
+## Sub-step 5 Maintenance Model
+
+A Random Forest classifier was trained to predict failure risk in the next 24 hours using all sensor signals.
+
+Recall was prioritised because missing a real equipment failure can cause emergency downtime and repair cost.
+
+Recommended maintenance dashboard output:
+
+- Red: High risk sensor
+- Amber: Moderate risk
+- Green: Normal
+
+This is more usable than raw probability scores for operations teams.
