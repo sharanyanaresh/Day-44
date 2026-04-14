@@ -21,3 +21,20 @@
 4. Saved cleaned dataset as `sensor_data_clean.csv`.
 
 This step is essential because sequence and forecasting models fail when timestamps or sensor values contain unresolved nulls.
+
+
+## Sensor Data Cleaning Summary
+
+1. Removed accidental index column `Unnamed: 0`.
+
+2. Converted `timestamp` to datetime format for chronological modeling.
+
+3. Removed rows with invalid timestamps.
+
+4. Sorted records by time to preserve sequential integrity.
+
+5. Filled missing numeric sensor readings using median imputation.
+
+6. Saved final cleaned dataset as `sensor_data_clean.csv`.
+
+These steps are essential because time-order corruption, null values, or junk columns can break forecasting and failure prediction models.
