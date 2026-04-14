@@ -38,3 +38,13 @@ This step is essential because sequence and forecasting models fail when timesta
 6. Saved final cleaned dataset as `sensor_data_clean.csv`.
 
 These steps are essential because time-order corruption, null values, or junk columns can break forecasting and failure prediction models.
+
+## Sub-step 3 Model Choice
+
+An ARIMA baseline was selected because the sales series was approximately stationary (ADF p-value = 0.0454).
+
+A chronological hold-out split was used to preserve time ordering.
+
+Mean Absolute Error (MAE) was chosen because it is directly interpretable by the inventory team:
+
+If MAE = 12, forecasts are off by around 12 units per day on average.
