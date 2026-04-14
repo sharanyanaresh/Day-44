@@ -9,3 +9,15 @@
 4. No duplicate dates were detected, and any missing dates should be filled with zero or interpolated carefully depending on business interpretation.
 
 5. Since the series is close to the threshold (0.0454), comparing a simple ARIMA baseline with a seasonal model in later steps is still justified.
+
+## Sensor Data Cleaning Summary
+
+1. Removed fully empty columns that provide no signal.
+
+2. Replaced missing numeric sensor readings using median imputation to preserve robustness against outliers.
+
+3. Checked duplicate rows and column structure.
+
+4. Saved cleaned dataset as `sensor_data_clean.csv`.
+
+This step is essential because sequence and forecasting models fail when timestamps or sensor values contain unresolved nulls.
