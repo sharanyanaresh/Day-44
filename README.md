@@ -48,3 +48,26 @@ A chronological hold-out split was used to preserve time ordering.
 Mean Absolute Error (MAE) was chosen because it is directly interpretable by the inventory team:
 
 If MAE = 12, forecasts are off by around 12 units per day on average.
+
+## Sub-step 4 Comparison
+
+The ARIMA baseline does not explicitly model repeating weekly demand cycles.
+
+SARIMA was introduced with weekly seasonality (period = 7).
+
+If SARIMA achieves lower MAE, it indicates recurring weekly patterns were not fully captured by ARIMA.
+
+The added complexity is justified only if the reduction in forecast error is meaningful enough to improve inventory planning decisions.
+
+
+If SARIMA MAE < ARIMA MAE noticeably:
+
+Say:
+
+Improvement justifies added complexity.
+
+If almost same:
+
+Say:
+
+Simpler ARIMA preferred operationally.
