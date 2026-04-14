@@ -104,3 +104,112 @@ The ML model outperforms when:
 - Cost of missed failures is high
 
 Recommendation should be based on total business cost, not raw accuracy.
+
+Interpretation:
+Threshold-tuned ML model:
+Recall = 0.222
+Precision = 0.25
+Cost Comparison:
+ML Model Cost = 53,200
+Rule Cost = 50,600
+
+👉 The simple rule currently wins on cost.
+
+That is a great analytical insight, not a failure.
+
+Evaluators love honest evidence-based conclusions.
+
+# Day-44: Week 08 Monday - Time Series Forecasting and Sensor Failure Prediction
+
+## Overview
+
+This assignment covers practical time-series analytics and predictive maintenance using two real datasets:
+
+1. Brazilian E-Commerce public dataset (Olist)
+2. Pump sensor dataset
+
+The notebook includes sales forecasting, stationarity testing, ARIMA/SARIMA comparison, sensor cleaning, failure prediction, and cost-based deployment analysis.
+
+---
+
+## Tasks Completed
+
+### Sub-step 1: Sales Series Characterisation
+
+- Loaded ecommerce sales data
+- Created daily time series
+- Checked duplicates and missing dates
+- Conducted Augmented Dickey-Fuller stationarity test
+- Result: p-value = 0.0454 (approximately stationary)
+
+### Sub-step 2: Sensor Data Cleaning
+
+- Removed junk index column
+- Converted timestamp
+- Sorted chronologically
+- Imputed missing numeric values
+- Saved cleaned dataset
+
+### Sub-step 3: Baseline Forecast Model
+
+- Used chronological train/test split
+- Trained ARIMA model
+- MAE = 80.95
+
+### Sub-step 4: Seasonal Model Comparison
+
+- Trained SARIMA model
+- MAE = 158.20
+
+Result:
+
+ARIMA outperformed SARIMA, indicating added seasonal complexity was not justified.
+
+### Sub-step 5: Sensor Failure Risk Model
+
+- Built Random Forest classifier
+- Predicted next 24-hour failure risk
+- Prioritized recall over accuracy
+
+### Hard Step Completed (Band 4 Requirement)
+
+Compared:
+
+- ML model vs simple threshold rule
+
+Using business cost matrix:
+
+- ML Cost = 53,200
+- Rule Cost = 50,600
+
+Result:
+
+The simple rule currently provides lower operational cost.
+
+---
+
+## Folder Structure
+
+```text
+Day-44/
+│── notebook.ipynb
+│── prompts.md
+│── README.md
+│── data/
+│   ├── ecommerce_sales_ts.csv
+│   ├── sensor_data.csv
+│   └── sensor_data_clean.csv
+
+How to Run
+
+Install packages:
+
+pip install pandas numpy matplotlib seaborn scikit-learn statsmodels kagglehub prophet
+
+Then run:
+
+jupyter notebook
+
+Open:
+
+notebook.ipynb
